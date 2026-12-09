@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Robot Digital Twin - Latency Test</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/roslibjs/1.3.0/roslib.min.js"></script>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h1>Live Robot Telemetry</h1>
+  <p>Status: <span id="status">Connecting...</span></p>
+
+  <h2>Scan data</h2>
+  <p>Messages received: <span id="count">0</span></p>
+  <p>Latest range (first reading): <span id="range">-</span></p>
+
+  <h2>Latency measurement</h2>
+  <p>Messages received: <span id="latCount">0</span></p>
+  <p>Latest latency: <span id="latNow">-</span> ms</p>
+  <p>Average latency: <span id="latAvg">-</span> ms</p>
+  <p>Min / Max latency: <span id="latMin">-</span> / <span id="latMax">-</span> ms</p>
+
+  <script>
+    var ros = new ROSLIB.Ros({ url: 'ws://localhost:9090' });
+
+    ros.on('connection', function() {
+      document.getElementById('status').innerText = 'Connected';
+    });
+    ros.on('error', function(error) {
+      document.getElementById('status').innerText = 'Error: ' + error;
+    });
+    ros.on('close', function() {
+      document.getElementById('status').innerText = 'Disconnected';
+    });
+
+    // --- Scan topic (as before) ---
+    var scanTopic = new ROSLIB.Topic({
+      ros: ros,
+      name: '/scan',
+      messageType: 'sensor_msgs/msg/LaserScan'
+    });
+    var scanCount = 0;
+    scanTopic.subscribe(function(message) {
+      scanCount++;
+      document.getElementById('count').innerText = scanCount;
+      document.getElementById('range').innerText = message.ranges[0].toFixed(3) + ' m';
+    });
+
+    // --- Latency test topic ---
+    var latTopic = new ROSLIB.Topic({
+      ros: ros,
+      name: '/latency_test',
+      messageType: 'std_msgs/msg/Float64'
+    });
+
+    var latCount = 0;
+    var total = 0;
+    var min = Infinity;
+    var max = -Infinity;
+
+    latTopic.subscribe(function(message) {
+      var sentTime = message.data;       // milliseconds, from the robot side
+      var receivedTime = Date.now();     // milliseconds, browser's clock
+      var latency = receivedTime - sentTime;
+
+      latCount++;
+      total += latency;
+      if (latency < min) min = latency;
+      if (latency > max) max = latency;
+
+      document.getElementById('latCount').innerText = latCount;
+      document.getElementById('latNow').innerText = latency.toFixed(2);
+      document.getElementById('latAvg').innerText = (total / latCount).toFixed(2);
+      document.getElementById('latMin').innerText = min.toFixed(2);
+      document.getElementById('latMax').innerText = max.toFixed(2);
+    });
+  </script>
+</body>
+</html>

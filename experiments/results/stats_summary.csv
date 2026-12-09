@@ -1,0 +1,19 @@
+Condition,Pair (A vs B),Median diff A-B (ms),95% bootstrap interval,Cliff's delta,Mann-Whitney p,Separated in all runs
+Baseline,Custom vs rosbridge,-1.02,"[-1.06, -0.98]",-0.88,<0.001,yes
+Baseline,Custom vs MQTT,-1.03,"[-1.06, -0.99]",-0.95,<0.001,yes
+Baseline,Custom vs HTTP,-53.76,"[-55.87, -51.49]",-1.00,<0.001,yes
+Baseline,rosbridge vs MQTT,-0.01,"[-0.05, +0.04]",-0.03,0.078,no
+Baseline,rosbridge vs HTTP,-52.74,"[-54.80, -50.46]",-1.00,<0.001,yes
+Baseline,MQTT vs HTTP,-52.73,"[-54.79, -50.37]",-1.00,<0.001,yes
+20 ms delay,Custom vs rosbridge,-1.02,"[-1.05, -0.99]",-0.95,<0.001,yes
+20 ms delay,Custom vs MQTT,-1.12,"[-1.14, -1.10]",-0.99,<0.001,yes
+20 ms delay,Custom vs HTTP,-64.22,"[-67.38, -60.80]",-1.00,<0.001,yes
+20 ms delay,rosbridge vs MQTT,-0.10,"[-0.13, -0.07]",-0.15,<0.001,yes
+20 ms delay,rosbridge vs HTTP,-63.20,"[-66.06, -59.75]",-1.00,<0.001,yes
+20 ms delay,MQTT vs HTTP,-63.10,"[-66.04, -59.89]",-1.00,<0.001,yes
+2% loss,Custom vs rosbridge,-1.10,"[-1.14, -1.07]",-0.88,<0.001,yes
+2% loss,Custom vs MQTT,-1.12,"[-1.14, -1.10]",-0.92,<0.001,yes
+2% loss,Custom vs HTTP,-52.36,"[-54.75, -48.90]",-0.98,<0.001,yes
+2% loss,rosbridge vs MQTT,-0.01,"[-0.05, +0.02]",-0.03,0.098,no
+2% loss,rosbridge vs HTTP,-51.26,"[-53.67, -47.85]",-0.98,<0.001,yes
+2% loss,MQTT vs HTTP,-51.24,"[-53.69, -48.07]",-0.96,<0.001,yes

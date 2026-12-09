@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head><title>Robot Digital Twin - Custom Backend</title></head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h1>Custom Backend (Node.js + WebSocket)</h1>
+  <p>Status: <span id="status">Connecting...</span></p>
+
+  <h2>Latency measurement (custom)</h2>
+  <p>Messages received: <span id="latCount">0</span></p>
+  <p>Latest latency: <span id="latNow">-</span> ms</p>
+  <p>Average latency: <span id="latAvg">-</span> ms</p>
+  <p>Min / Max latency: <span id="latMin">-</span> / <span id="latMax">-</span> ms</p>
+
+  <script>
+    var count = 0, total = 0, min = Infinity, max = -Infinity;
+    var ws = new WebSocket('ws://localhost:8080');
+    ws.onopen = function() { document.getElementById('status').innerText = 'Connected'; };
+    ws.onclose = function() { document.getElementById('status').innerText = 'Disconnected'; };
+    ws.onerror = function() { document.getElementById('status').innerText = 'Error'; };
+
+    ws.onmessage = function(event) {
+      var m = JSON.parse(event.data);
+      if (m.type !== 'latency') return;
+      var latency = Date.now() - m.t;
+      count++; total += latency;
+      if (latency < min) min = latency;
+      if (latency > max) max = latency;
+      document.getElementById('latCount').innerText = count;
+      document.getElementById('latNow').innerText = latency.toFixed(2);
+      document.getElementById('latAvg').innerText = (total / count).toFixed(2);
+      document.getElementById('latMin').innerText = min.toFixed(2);
+      document.getElementById('latMax').innerText = max.toFixed(2);
+    };
+  </script>
+</body>
+</html>

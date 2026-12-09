@@ -1,0 +1,5 @@
+Architecture,n,mean_ms,median_ms,p95_ms,p99_ms,min_ms,max_ms,std_ms,median_range_across_runs,cpu_mean_%,mem_mean_MB
+Custom (WebSocket),49,1.02,0.96,1.68,1.79,0.62,1.79,0.29,0.96-0.96,10.2,109.0
+rosbridge,50,1.85,1.83,2.44,2.77,1.12,2.78,0.39,1.83-1.83,1.8,134.7
+MQTT,51,1.94,1.91,2.5,2.65,1.26,2.66,0.35,1.91-1.91,1.7,88.3
+HTTP polling,50,9.71,9.88,10.39,10.45,8.59,10.48,0.53,9.88-9.88,3.7,85.1

@@ -1,0 +1,2 @@
+Architecture,n,updates_per_s,mean_ms,median_ms,p95_ms,p99_ms,min_ms,max_ms,std_ms,median_range_across_runs,cpu_mean_%,mem_mean_MB
+HTTP polling,1142,6.7,53.37,53.24,97.92,102.13,2.99,113.05,29.06,51.30-55.65,2.7,84.9

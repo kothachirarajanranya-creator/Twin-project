@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Robot Digital Twin - HTTP Polling</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h1>HTTP Polling Telemetry</h1>
+  <p>Status: <span id="status">Starting...</span></p>
+
+  <h2>Latency measurement (HTTP polling)</h2>
+  <p>Requests made: <span id="latCount">0</span></p>
+  <p>Latest latency: <span id="latNow">-</span> ms</p>
+  <p>Average latency: <span id="latAvg">-</span> ms</p>
+  <p>Min / Max latency: <span id="latMin">-</span> / <span id="latMax">-</span> ms</p>
+
+  <script>
+    var count = 0, total = 0, min = Infinity, max = -Infinity;
+
+    function poll() {
+      fetch('http://localhost:5000/latest')
+        .then(function(response) { return response.json(); })
+        .then(function(data) {
+          document.getElementById('status').innerText = 'Connected';
+
+          var sentTime = data.sent_time;
+          var receivedTime = Date.now();
+          var latency = receivedTime - sentTime;
+
+          count++;
+          total += latency;
+          if (latency < min) min = latency;
+          if (latency > max) max = latency;
+
+          document.getElementById('latCount').innerText = count;
+          document.getElementById('latNow').innerText = latency.toFixed(2);
+          document.getElementById('latAvg').innerText = (total / count).toFixed(2);
+          document.getElementById('latMin').innerText = min.toFixed(2);
+          document.getElementById('latMax').innerText = max.toFixed(2);
+        })
+        .catch(function(err) {
+          document.getElementById('status').innerText = 'Error: ' + err;
+        });
+    }
+
+    setInterval(poll, 100);  // poll every 100ms, same rate as the WebSocket test
+  </script>
+</body>
+</html>

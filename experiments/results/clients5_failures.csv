@@ -1,0 +1,13 @@
+arch,rep,ok_samples,failed_polls
+custom,1,2840,0
+rosbridge,1,2845,0
+mqtt,1,2855,0
+http,1,2718,0
+custom,2,2845,0
+rosbridge,2,2845,0
+mqtt,2,2852,0
+http,2,2720,0
+custom,3,2845,0
+rosbridge,3,2840,0
+mqtt,3,2851,0
+http,3,2725,0

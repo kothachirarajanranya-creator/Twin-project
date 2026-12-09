@@ -1,0 +1,9 @@
+{
+  "label": "baseline",
+  "duration_s": 60,
+  "repeats": 3,
+  "warmup_s": 3,
+  "started": "2026-11-01 23:48:03",
+  "tc_qdisc_lo": "qdisc noqueue 0: root refcnt 2",
+  "http_url": "http://localhost:5000/latest"
+}
