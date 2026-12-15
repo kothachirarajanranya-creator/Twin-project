@@ -7,7 +7,7 @@ For every pair (A, B) in every condition it reports:
   * a Mann-Whitney U p-value (normal approximation)
   * whether A and B are separated in ALL repeated runs (per-run medians)
 """
-import csv, itertools, math, os
+import argparse, csv, itertools, math, os
 from collections import defaultdict
 import numpy as np
 
@@ -17,9 +17,12 @@ NAMES = {"custom": "Custom", "rosbridge": "rosbridge",
          "mqtt": "MQTT", "http": "HTTP"}
 ORDER = ["custom", "rosbridge", "mqtt", "http"]
 rng = np.random.default_rng(1)
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--dir", default="results")
+DIR = _ap.parse_args().dir
 
 def load(label):
-    path = f"results/{label}_samples.csv"
+    path = f"{DIR}/{label}_samples.csv"
     pooled, runs = defaultdict(list), defaultdict(lambda: defaultdict(list))
     if not os.path.exists(path):
         return pooled, runs
@@ -80,6 +83,6 @@ print("| " + " | ".join(head) + " |")
 print("|" + "---|" * len(head))
 for r in rows:
     print("| " + " | ".join(r) + " |")
-with open("results/stats_summary.csv", "w", newline="") as f:
+with open(f"{DIR}/stats_summary.csv", "w", newline="") as f:
     w = csv.writer(f); w.writerow(head); w.writerows(rows)
-print("\nSaved results/stats_summary.csv")
+print(f"\nSaved {DIR}/stats_summary.csv")

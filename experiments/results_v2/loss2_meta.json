@@ -1,0 +1,11 @@
+{
+  "label": "loss2",
+  "duration_s": 60,
+  "repeats": 10,
+  "clients": 1,
+  "warmup_s": 3,
+  "started": "2026-12-14 20:11:21",
+  "tc_qdisc_lo": "qdisc prio 1: root refcnt 2 bands 4 priomap 1 2 2 2 1 2 0 0 1 1 1 1 1 1 1 1\nqdisc netem 40: parent 1:4 limit 1000 loss 2%",
+  "http_url": "http://localhost:5000/latest",
+  "payload": "/twin_state JSON (t + odometry), identical for all"
+}

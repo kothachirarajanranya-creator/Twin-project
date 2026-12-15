@@ -1,0 +1,11 @@
+{
+  "label": "test",
+  "duration_s": 10,
+  "repeats": 1,
+  "clients": 1,
+  "warmup_s": 3,
+  "started": "2026-12-14 11:17:28",
+  "tc_qdisc_lo": "qdisc noqueue 0: root refcnt 2",
+  "http_url": "http://localhost:5000/latest",
+  "payload": "/twin_state JSON (t + odometry), identical for all"
+}

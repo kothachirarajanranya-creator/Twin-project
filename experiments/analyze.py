@@ -17,10 +17,11 @@ def pct(sorted_vals, p):
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--label", default="baseline")
+ap.add_argument("--dir", default="results")
 a = ap.parse_args()
 
 lat, per_run = defaultdict(list), defaultdict(lambda: defaultdict(list))
-with open(f"results/{a.label}_samples.csv") as f:
+with open(f"{a.dir}/{a.label}_samples.csv") as f:
     for r in csv.DictReader(f):
         v = float(r["latency_ms"])
         lat[r["arch"]].append(v)
@@ -28,7 +29,7 @@ with open(f"results/{a.label}_samples.csv") as f:
 
 cpu, mem = defaultdict(list), defaultdict(list)
 try:
-    with open(f"results/{a.label}_resources.csv") as f:
+    with open(f"{a.dir}/{a.label}_resources.csv") as f:
         for r in csv.DictReader(f):
             cpu[r["arch"]].append(float(r["cpu_percent"]))
             mem[r["arch"]].append(float(r["rss_mb"]))
@@ -40,7 +41,7 @@ if not archs:
     raise SystemExit("No samples found. Did run_experiments.py print any errors?")
 import json
 try:
-    meta = json.load(open(f"results/{a.label}_meta.json"))
+    meta = json.load(open(f"{a.dir}/{a.label}_meta.json"))
     secs = meta["repeats"] * (meta["duration_s"] - meta["warmup_s"]) * meta.get("clients", 1)
 except Exception:
     secs = None
@@ -61,7 +62,7 @@ for x in archs:
         "mem_mean_MB": round(statistics.mean(mem[x]), 1) if mem[x] else "",
     })
 
-out_csv = f"results/{a.label}_summary.csv"
+out_csv = f"{a.dir}/{a.label}_summary.csv"
 with open(out_csv, "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
     w.writeheader(); w.writerows(rows)
@@ -81,7 +82,7 @@ ax.set_yscale("log")
 ax.set_ylabel("Latency (ms, log scale)")
 ax.set_title(f"Latency by architecture ({a.label}); box = IQR, whiskers = 5th-95th pct")
 ax.grid(axis="y", alpha=0.3)
-fig.tight_layout(); fig.savefig(f"results/{a.label}_latency_box.png", dpi=160)
+fig.tight_layout(); fig.savefig(f"{a.dir}/{a.label}_latency_box.png", dpi=160)
 
 # chart 2: CPU and memory
 if cpu:
@@ -93,5 +94,5 @@ if cpu:
            [statistics.mean(mem[x]) if mem[x] else 0 for x in archs])
     a2.set_ylabel("Server memory (MB)"); a2.tick_params(axis="x", rotation=20)
     fig.suptitle(f"Resource use ({a.label})")
-    fig.tight_layout(); fig.savefig(f"results/{a.label}_resources.png", dpi=160)
-print("Charts saved in results/")
+    fig.tight_layout(); fig.savefig(f"{a.dir}/{a.label}_resources.png", dpi=160)
+print(f"Charts saved in {a.dir}/")

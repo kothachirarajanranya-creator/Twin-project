@@ -1,0 +1,121 @@
+Condition,Metric,Kruskal-Wallis H,KW p,Pair (A vs B),Mean diff A-B,95% bootstrap CI,Cliff's delta,Mann-Whitney p (Holm),Mann-Whitney p (raw),runs A,runs B
+Baseline,Median latency (ms),35.76,<0.001,Custom vs rosbridge,-0.82,"[-0.85, -0.80]",-1.00,<0.001,<0.001,10,10
+Baseline,Median latency (ms),35.76,<0.001,Custom vs MQTT,-0.89,"[-0.92, -0.86]",-1.00,<0.001,<0.001,10,10
+Baseline,Median latency (ms),35.76,<0.001,Custom vs HTTP polling,-53.73,"[-55.45, -51.81]",-1.00,<0.001,<0.001,10,10
+Baseline,Median latency (ms),35.76,<0.001,rosbridge vs MQTT,-0.07,"[-0.10, -0.04]",-0.88,<0.001,<0.001,10,10
+Baseline,Median latency (ms),35.76,<0.001,rosbridge vs HTTP polling,-52.91,"[-54.62, -51.04]",-1.00,<0.001,<0.001,10,10
+Baseline,Median latency (ms),35.76,<0.001,MQTT vs HTTP polling,-52.84,"[-54.54, -50.97]",-1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,Custom vs rosbridge,-1.35,"[-1.42, -1.29]",-1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,Custom vs MQTT,-1.11,"[-1.15, -1.06]",-1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,Custom vs HTTP polling,-100.08,"[-100.47, -99.69]",-1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,rosbridge vs MQTT,+0.24,"[+0.18, +0.31]",+1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-98.73,"[-99.10, -98.34]",-1.00,<0.001,<0.001,10,10
+Baseline,p99 latency (ms),36.59,<0.001,MQTT vs HTTP polling,-98.97,"[-99.35, -98.58]",-1.00,<0.001,<0.001,10,10
+Baseline,Updates per second,24.76,<0.001,Custom vs rosbridge,+0.00,"[-0.01, +0.01]",+0.10,0.883,0.696,10,10
+Baseline,Updates per second,24.76,<0.001,Custom vs MQTT,+0.00,"[-0.01, +0.01]",+0.26,0.883,0.294,10,10
+Baseline,Updates per second,24.76,<0.001,Custom vs HTTP polling,+0.44,"[+0.41, +0.47]",+1.00,<0.001,<0.001,10,10
+Baseline,Updates per second,24.76,<0.001,rosbridge vs MQTT,+0.00,"[-0.00, +0.01]",+0.20,0.883,0.398,10,10
+Baseline,Updates per second,24.76,<0.001,rosbridge vs HTTP polling,+0.44,"[+0.41, +0.47]",+1.00,<0.001,<0.001,10,10
+Baseline,Updates per second,24.76,<0.001,MQTT vs HTTP polling,+0.43,"[+0.41, +0.46]",+1.00,<0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,Custom vs rosbridge,-0.45,"[-0.49, -0.42]",-1.00,0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,Custom vs MQTT,-0.24,"[-0.26, -0.21]",-1.00,0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,Custom vs HTTP polling,-1.90,"[-1.94, -1.86]",-1.00,0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,rosbridge vs MQTT,+0.22,"[+0.19, +0.24]",+1.00,0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,rosbridge vs HTTP polling,-1.44,"[-1.48, -1.41]",-1.00,0.001,<0.001,10,10
+Baseline,CPU (%),36.65,<0.001,MQTT vs HTTP polling,-1.66,"[-1.69, -1.63]",-1.00,0.001,<0.001,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,Custom vs rosbridge,-0.81,"[-0.84, -0.79]",-1.00,<0.001,<0.001,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,Custom vs MQTT,-0.86,"[-0.90, -0.82]",-1.00,<0.001,<0.001,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,Custom vs HTTP polling,-60.43,"[-64.02, -57.24]",-1.00,<0.001,<0.001,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,rosbridge vs MQTT,-0.05,"[-0.09, -0.01]",-0.48,0.075,0.075,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,rosbridge vs HTTP polling,-59.62,"[-63.11, -56.37]",-1.00,<0.001,<0.001,10,10
+20 ms delay,Median latency (ms),33.77,<0.001,MQTT vs HTTP polling,-59.57,"[-63.12, -56.37]",-1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,Custom vs rosbridge,-1.28,"[-1.36, -1.22]",-1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,Custom vs MQTT,-1.05,"[-1.10, -1.00]",-1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,Custom vs HTTP polling,-110.73,"[-111.11, -110.30]",-1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,rosbridge vs MQTT,+0.23,"[+0.17, +0.31]",+1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-109.44,"[-109.83, -109.02]",-1.00,<0.001,<0.001,10,10
+20 ms delay,p99 latency (ms),36.59,<0.001,MQTT vs HTTP polling,-109.68,"[-110.06, -109.26]",-1.00,<0.001,<0.001,10,10
+20 ms delay,Updates per second,31.94,<0.001,Custom vs rosbridge,+0.02,"[+0.01, +0.03]",+0.80,0.003,0.001,10,10
+20 ms delay,Updates per second,31.94,<0.001,Custom vs MQTT,-0.02,"[-0.03, -0.00]",-0.61,0.017,0.017,10,10
+20 ms delay,Updates per second,31.94,<0.001,Custom vs HTTP polling,+4.86,"[+4.85, +4.87]",+1.00,<0.001,<0.001,10,10
+20 ms delay,Updates per second,31.94,<0.001,rosbridge vs MQTT,-0.04,"[-0.05, -0.02]",-0.86,0.002,<0.001,10,10
+20 ms delay,Updates per second,31.94,<0.001,rosbridge vs HTTP polling,+4.84,"[+4.83, +4.85]",+1.00,<0.001,<0.001,10,10
+20 ms delay,Updates per second,31.94,<0.001,MQTT vs HTTP polling,+4.88,"[+4.86, +4.89]",+1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,Custom vs rosbridge,-0.45,"[-0.48, -0.41]",-1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,Custom vs MQTT,-0.22,"[-0.26, -0.19]",-1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,Custom vs HTTP polling,-0.91,"[-0.93, -0.88]",-1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,rosbridge vs MQTT,+0.23,"[+0.19, +0.26]",+1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,rosbridge vs HTTP polling,-0.46,"[-0.48, -0.43]",-1.00,<0.001,<0.001,10,10
+20 ms delay,CPU (%),36.75,<0.001,MQTT vs HTTP polling,-0.68,"[-0.71, -0.66]",-1.00,<0.001,<0.001,10,10
+2% loss,Median latency (ms),34.93,<0.001,Custom vs rosbridge,-0.84,"[-0.85, -0.82]",-1.00,<0.001,<0.001,10,10
+2% loss,Median latency (ms),34.93,<0.001,Custom vs MQTT,-0.90,"[-0.93, -0.87]",-1.00,<0.001,<0.001,10,10
+2% loss,Median latency (ms),34.93,<0.001,Custom vs HTTP polling,-50.76,"[-52.98, -48.30]",-1.00,<0.001,<0.001,10,10
+2% loss,Median latency (ms),34.93,<0.001,rosbridge vs MQTT,-0.07,"[-0.10, -0.03]",-0.74,0.004,0.004,10,10
+2% loss,Median latency (ms),34.93,<0.001,rosbridge vs HTTP polling,-49.92,"[-52.20, -47.56]",-1.00,<0.001,<0.001,10,10
+2% loss,Median latency (ms),34.93,<0.001,MQTT vs HTTP polling,-49.85,"[-52.12, -47.50]",-1.00,<0.001,<0.001,10,10
+2% loss,p99 latency (ms),12.35,0.006,Custom vs rosbridge,-17.58,"[-41.17, -0.54]",-0.74,0.019,0.004,10,10
+2% loss,p99 latency (ms),12.35,0.006,Custom vs MQTT,-17.40,"[-41.14, -0.46]",-0.72,0.021,0.005,10,10
+2% loss,p99 latency (ms),12.35,0.006,Custom vs HTTP polling,-18.30,"[-41.05, -0.68]",-0.76,0.017,0.003,10,10
+2% loss,p99 latency (ms),12.35,0.006,rosbridge vs MQTT,+0.18,"[-0.37, +0.98]",-0.26,1.000,0.353,10,10
+2% loss,p99 latency (ms),12.35,0.006,rosbridge vs HTTP polling,-0.72,"[-2.79, +0.81]",-0.04,1.000,0.912,10,10
+2% loss,p99 latency (ms),12.35,0.006,MQTT vs HTTP polling,-0.90,"[-2.87, +0.33]",+0.06,1.000,0.853,10,10
+2% loss,Updates per second,24.51,<0.001,Custom vs rosbridge,-0.01,"[-0.03, +0.00]",-0.32,0.598,0.199,10,10
+2% loss,Updates per second,24.51,<0.001,Custom vs MQTT,-0.00,"[-0.02, +0.02]",-0.04,0.905,0.905,10,10
+2% loss,Updates per second,24.51,<0.001,Custom vs HTTP polling,+3.26,"[+2.95, +3.58]",+1.00,<0.001,<0.001,10,10
+2% loss,Updates per second,24.51,<0.001,rosbridge vs MQTT,+0.01,"[-0.00, +0.02]",+0.28,0.598,0.257,10,10
+2% loss,Updates per second,24.51,<0.001,rosbridge vs HTTP polling,+3.28,"[+2.98, +3.59]",+1.00,<0.001,<0.001,10,10
+2% loss,Updates per second,24.51,<0.001,MQTT vs HTTP polling,+3.27,"[+2.96, +3.58]",+1.00,<0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,Custom vs rosbridge,-0.50,"[-0.52, -0.48]",-1.00,0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,Custom vs MQTT,-0.26,"[-0.29, -0.24]",-1.00,0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,Custom vs HTTP polling,-1.26,"[-1.33, -1.18]",-1.00,0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,rosbridge vs MQTT,+0.24,"[+0.21, +0.27]",+1.00,0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,rosbridge vs HTTP polling,-0.75,"[-0.83, -0.67]",-1.00,0.001,<0.001,10,10
+2% loss,CPU (%),36.64,<0.001,MQTT vs HTTP polling,-0.99,"[-1.07, -0.91]",-1.00,0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,Custom vs rosbridge,-1.09,"[-1.12, -1.07]",-1.00,<0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,Custom vs MQTT,-0.91,"[-0.93, -0.89]",-1.00,<0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,Custom vs HTTP polling,-51.49,"[-52.90, -50.19]",-1.00,<0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,rosbridge vs MQTT,+0.18,"[+0.15, +0.21]",+1.00,<0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-50.40,"[-51.85, -49.10]",-1.00,<0.001,<0.001,10,10
+5 clients,Median latency (ms),36.59,<0.001,MQTT vs HTTP polling,-50.58,"[-51.96, -49.25]",-1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,Custom vs rosbridge,-2.49,"[-2.52, -2.44]",-1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,Custom vs MQTT,-1.10,"[-1.14, -1.05]",-1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,Custom vs HTTP polling,-100.24,"[-100.41, -100.07]",-1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,rosbridge vs MQTT,+1.39,"[+1.35, +1.43]",+1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-97.76,"[-97.91, -97.58]",-1.00,<0.001,<0.001,10,10
+5 clients,p99 latency (ms),36.59,<0.001,MQTT vs HTTP polling,-99.15,"[-99.31, -98.96]",-1.00,<0.001,<0.001,10,10
+5 clients,Updates per second,29.08,<0.001,Custom vs rosbridge,+0.01,"[+0.00, +0.02]",+0.60,0.044,0.022,10,10
+5 clients,Updates per second,29.08,<0.001,Custom vs MQTT,-0.00,"[-0.01, +0.01]",+0.05,0.876,0.876,10,10
+5 clients,Updates per second,29.08,<0.001,Custom vs HTTP polling,+0.45,"[+0.44, +0.46]",+1.00,<0.001,<0.001,10,10
+5 clients,Updates per second,29.08,<0.001,rosbridge vs MQTT,-0.02,"[-0.02, -0.01]",-0.96,<0.001,<0.001,10,10
+5 clients,Updates per second,29.08,<0.001,rosbridge vs HTTP polling,+0.44,"[+0.43, +0.44]",+1.00,<0.001,<0.001,10,10
+5 clients,Updates per second,29.08,<0.001,MQTT vs HTTP polling,+0.45,"[+0.44, +0.46]",+1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,Custom vs rosbridge,-1.48,"[-1.52, -1.44]",-1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,Custom vs MQTT,-0.26,"[-0.28, -0.24]",-1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,Custom vs HTTP polling,-9.96,"[-10.01, -9.92]",-1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,rosbridge vs MQTT,+1.22,"[+1.18, +1.26]",+1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,rosbridge vs HTTP polling,-8.48,"[-8.54, -8.43]",-1.00,<0.001,<0.001,10,10
+5 clients,CPU (%),36.70,<0.001,MQTT vs HTTP polling,-9.70,"[-9.75, -9.66]",-1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,Custom vs rosbridge,-1.96,"[-2.00, -1.92]",-1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,Custom vs MQTT,-0.91,"[-0.94, -0.89]",-1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,Custom vs HTTP polling,-51.06,"[-51.37, -50.73]",-1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,rosbridge vs MQTT,+1.04,"[+1.00, +1.08]",+1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-49.10,"[-49.41, -48.77]",-1.00,<0.001,<0.001,10,10
+20 clients,Median latency (ms),36.59,<0.001,MQTT vs HTTP polling,-50.15,"[-50.45, -49.82]",-1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,Custom vs rosbridge,-4.79,"[-4.84, -4.74]",-1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,Custom vs MQTT,-1.11,"[-1.14, -1.07]",-1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,Custom vs HTTP polling,-99.93,"[-99.99, -99.87]",-1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,rosbridge vs MQTT,+3.68,"[+3.64, +3.74]",+1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,rosbridge vs HTTP polling,-95.14,"[-95.21, -95.06]",-1.00,<0.001,<0.001,10,10
+20 clients,p99 latency (ms),36.59,<0.001,MQTT vs HTTP polling,-98.82,"[-98.89, -98.75]",-1.00,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,Custom vs rosbridge,+0.02,"[+0.01, +0.02]",+0.90,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,Custom vs MQTT,-0.03,"[-0.03, -0.02]",-0.97,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,Custom vs HTTP polling,+0.45,"[+0.44, +0.45]",+1.00,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,rosbridge vs MQTT,-0.04,"[-0.05, -0.03]",-1.00,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,rosbridge vs HTTP polling,+0.43,"[+0.42, +0.44]",+1.00,<0.001,<0.001,10,10
+20 clients,Updates per second,35.98,<0.001,MQTT vs HTTP polling,+0.47,"[+0.46, +0.48]",+1.00,<0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,Custom vs rosbridge,-3.65,"[-3.72, -3.58]",-1.00,0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,Custom vs MQTT,-0.22,"[-0.24, -0.19]",-1.00,0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,Custom vs HTTP polling,-36.92,"[-37.01, -36.82]",-1.00,0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,rosbridge vs MQTT,+3.43,"[+3.36, +3.50]",+1.00,0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,rosbridge vs HTTP polling,-33.26,"[-33.38, -33.15]",-1.00,0.001,<0.001,10,10
+20 clients,CPU (%),36.65,<0.001,MQTT vs HTTP polling,-36.70,"[-36.79, -36.61]",-1.00,0.001,<0.001,10,10

@@ -14,7 +14,7 @@ start() {            # start <name> <command...>
 start webots ros2 launch webots_ros2_turtlebot robot_launch.py
 echo "waiting 25 s for Webots to load..."
 sleep 25
-start timestamp python3 "$HOME/twin-project/latency_test/timestamp_publisher.py"
+start twinstate python3 "$HOME/twin-project/latency_test/twin_state_publisher.py"
 start rosbridge ros2 launch rosbridge_server rosbridge_websocket_launch.xml
 start http python3 "$HOME/twin-project/http_polling/http_server.py"
 start mqtt python3 "$HOME/twin-project/mqtt/mqtt_bridge.py"
@@ -23,7 +23,7 @@ sleep 6
 
 echo
 echo "---- check (all 7 lines should appear) ----"
-for p in robot_launch timestamp_publisher rosbridge_websocket http_server mqtt_bridge "node server.js" mosquitto; do
+for p in robot_launch twin_state_publisher rosbridge_websocket http_server mqtt_bridge "node server.js" mosquitto; do
   if pgrep -f "$p" > /dev/null; then echo "OK       $p"; else echo "MISSING  $p"; fi
 done
 echo

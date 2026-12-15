@@ -1,0 +1,5 @@
+arch,rep,ok_samples,failed_polls,mean_payload_bytes
+custom,1,69,0,92.9
+rosbridge,1,70,0,92.9
+mqtt,1,70,0,93.0
+http,1,66,0,92.8

@@ -101,7 +101,20 @@ export default function App() {
     ws.onerror = () => setStatus('Error')
     ws.onmessage = (ev) => {
       const m = JSON.parse(ev.data)
-      if (m.type === 'latency') {
+      // combined /twin_state message: send time "t" plus odometry
+      if (m.type === undefined && typeof m.t === 'number') {
+        const l = Date.now() - m.t
+        const s = totalsRef.current
+        s.count++
+        s.total += l
+        s.min = Math.min(s.min, l)
+        s.max = Math.max(s.max, l)
+        setLat({ count: s.count, last: l, avg: s.total / s.count, min: s.min, max: s.max })
+        const yaw = Math.atan2(2 * (m.qw * m.qz + m.qx * m.qy), 1 - 2 * (m.qy * m.qy + m.qz * m.qz))
+        trailRef.current.push([m.x, m.y])
+        if (trailRef.current.length > 3000) trailRef.current.shift()
+        setPose({ x: m.x, y: m.y, yaw })
+      } else if (m.type === 'latency') {
         const l = Date.now() - m.t
         const s = totalsRef.current
         s.count++

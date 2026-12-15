@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Compare baseline, delay and loss runs in one table and one chart."""
-import csv, json, os
+import argparse, csv, json, os
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -9,11 +9,15 @@ CONDITIONS = [("Baseline", "baseline"), ("20 ms delay", "delay20"),
               ("2% loss", "loss2")]
 ORDER = ["Custom (WebSocket)", "rosbridge", "MQTT", "HTTP polling"]
 
+_ap = argparse.ArgumentParser()
+_ap.add_argument("--dir", default="results")
+DIR = _ap.parse_args().dir
+
 def load(label):
-    path = f"results/{label}_summary.csv"
+    path = f"{DIR}/{label}_summary.csv"
     if not os.path.exists(path):
         return {}
-    meta = json.load(open(f"results/{label}_meta.json"))
+    meta = json.load(open(f"{DIR}/{label}_meta.json"))
     secs = meta["repeats"] * (meta["duration_s"] - meta["warmup_s"])
     out = {}
     for r in csv.DictReader(open(path)):
@@ -55,5 +59,5 @@ for ax, col, title in [(axes[0], "median_ms", "Median latency"),
     ax.grid(axis="y", alpha=0.3)
 axes[0].legend()
 fig.tight_layout()
-fig.savefig("results/comparison.png", dpi=160)
-print("\nSaved results/comparison.png")
+fig.savefig(f"{DIR}/comparison.png", dpi=160)
+print(f"\nSaved {DIR}/comparison.png")
